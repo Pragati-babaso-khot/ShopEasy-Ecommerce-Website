@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopEasy | Discover Better Living</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<div id="top"></div>
+    <div class="announcement">
+        ✦ FREE SHIPPING ON ORDERS ABOVE ₹999 ✦
+    </div>
+
+   
+<header class="navbar">
+    <a href="#" class="logo">
+        <span class="logo-mark">✦</span>
+        <span class="logo-name">shop<span>easy.</span></span>
+    </a>
+
+    <nav class="nav-links">
+        <a href="#">Home</a>
+        <a href="#categories">Categories</a>
+        <a href="#products">Shop</a>
+        <a href="#about">About</a>
+    </nav>
+
+   
+<div class="nav-actions">
+    <button id="login-btn">Login</button>
+    <button id="register-btn" class="signup-btn">Sign Up</button>
+
+    <div id="user-welcome" class="user-welcome" style="display:none;">
+    <span id="user-name"></span>
+    <button id="logout-btn" class="logout-btn">Logout</button>
+</div>
+
+<button id="orders-btn" class="orders-nav-btn" type="button">
+    My Orders
+</button>
+
+<a href="#cart" class="cart-link">
+    Bag <span id="cart-count">0</span>
+</a><button id="orders-btn" class="orders-nav-btn" type="button">
+    My Orders
+</button>
+
+<button id="admin-dashboard-btn" class="orders-nav-btn" type="button" style="display:none;">
+    Admin Dashboard
+</button>
+
+<a href="#cart" class="cart-link">
+    Bag <span id="cart-count">0</span>
+</a>
+
+
+</div>
+
+</header>
+
+<main>
+    <section class="hero">
+        <div class="hero-content">
+
+            <div class="hero-badge">
+                <span class="badge-sparkle">✦</span>
+                THE NEW ERA OF SHOPPING
+            </div>
+
+            <p class="eyebrow">THE EVERYDAY COLLECTION — 2026</p>
+
+            <h1>
+                Find your<br>
+                everyday <em>essentials.</em>
+            </h1>
+
+            <p class="hero-description">
+                Thoughtfully selected products. Beautiful design.
+                A better shopping experience starts here.
+            </p>
+
+            <a href="#products" class="primary-btn">
+                Explore Collection <span>↗</span>
+            </a>
+
+            <div class="hero-note">
+                <span class="note-line"></span>
+                CURATED FOR YOUR LIFESTYLE
+            </div>
+        </div>
+
+        <div class="hero-image">
+
+            <div class="hero-image-frame">
+                <img
+                    src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1200&q=85"
+                    alt="Curated fashion collection">
+            </div>
+
+            <div class="image-caption">
+                <span>NEW SEASON / 2026</span>
+                <strong>Simple. Modern. Yours.</strong>
+            </div>
+
+            <div class="floating-brand-card">
+                <span class="floating-icon">✧</span>
+                <div>
+                    <strong>Made for you</strong>
+                    <small>Discover something special</small>
+                </div>
+            </div>
+
+            <div class="floating-circle">SE<br>2026</div>
+        </div>
+    </section>
+</main>
+
+
+        <section class="trust-strip" id="about">
+            <div><strong>01</strong><span>Curated Products</span></div>
+            <div><strong>02</strong><span>Secure Shopping</span></div>
+            <div><strong>03</strong><span>Easy Returns</span></div>
+            <div><strong>04</strong><span>Fast Delivery</span></div>
+        </section>
+
+        <section class="categories-section" id="categories">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">EXPLORE OUR WORLD</p>
+                    <h2>Shop by category</h2>
+                </div>
+                <a href="#products" class="text-link">View all products ↗</a>
+            </div>
+
+            <div class="category-grid">
+                <a href="#products" class="category-card">
+                    <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=700&q=85" alt="Electronics">
+                    <div><span>01 / CATEGORY</span><h3>Electronics</h3></div>
+                </a>
+
+                <a href="#products" class="category-card">
+                    <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=700&q=85" alt="Fashion">
+                    <div><span>02 / CATEGORY</span><h3>Fashion</h3></div>
+                </a>
+
+                <a href="#products" class="category-card">
+                    <img src="https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=700&q=85" alt="Home and kitchen">
+                    <div><span>03 / CATEGORY</span><h3>Home & Kitchen</h3></div>
+                </a>
+
+                <a href="#products" class="category-card">
+                    <img src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=700&q=85" alt="Books">
+                    <div><span>04 / CATEGORY</span><h3>Books</h3></div>
+                </a>
+            </div>
+        </section>
+
+        <section class="products-section" id="products">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">HANDPICKED FOR YOU</p>
+                    <h2>Featured collection</h2>
+                    <p class="section-subtitle">Discover products you'll love to use every day.</p>
+                </div>
+                <div class="collection-label">OUR COLLECTION / 2026</div>
+            </div>
+
+            <div id="product-list" class="product-grid">
+                <p>Loading products...</p>
+            </div>
+        </section>
+
+        <section class="cart-section" id="cart">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">YOUR SELECTION</p>
+                    <h2>Shopping bag</h2>
+                </div>
+            </div>
+            <div id="cart-items">
+                <p>Your shopping bag is waiting for you.</p>
+            </div>
+            <button id="checkout-btn" class="checkout-btn">
+    Proceed to Checkout →
+</button>
+        </section>
+    </main>
+<!-- Checkout Section -->
+<section class="checkout-section" id="checkout-section" style="display:none;">
+    <div class="section-heading">
+        <div>
+            <p class="eyebrow">ALMOST YOURS</p>
+            <h2>Complete Your Order</h2>
+        </div>
+    </div>
+
+    <form id="checkout-form">
+        <div>
+            <label>Full Name</label>
+            <input type="text" id="shipping-name"
+                placeholder="Enter your full name" required>
+        </div>
+
+        <div>
+            <label>Mobile Number</label>
+            <input type="tel" id="shipping-phone"
+                placeholder="Enter 10-digit mobile number"
+                pattern="[0-9]{10}" maxlength="10" required>
+        </div>
+
+        <div>
+            <label>Shipping Address</label>
+            <textarea id="shipping-address"
+                placeholder="Enter your complete address"
+                rows="4" required></textarea>
+        </div>
+
+        <button type="submit" id="place-order-btn">
+            Place Order →
+        </button>
+    </form>
+</section>
+   <!-- My Orders Section -->
+<section class="orders-section" id="orders-section" style="display:none;">
+
+    <div class="section-heading">
+        <div>
+            <p class="eyebrow">YOUR SHOPPING JOURNEY</p>
+            <h2>My Orders</h2>
+            <p>All your purchases, together in one place.</p>
+        </div>
+    </div>
+
+    <div id="orders-container">
+        <p>Loading your orders...</p>
+    </div>
+
+</section> 
+<footer class="footer">
+
+    <div class="footer-top">
+
+        <div class="footer-brand">
+            <a href="#" class="logo">
+                <span class="logo-mark">✦</span>
+                <span class="logo-name">shop<span>easy.</span></span>
+            </a>
+
+            <p class="footer-tagline">
+                Curated living.<br>
+                Elevated shopping.
+            </p>
+
+            <p class="footer-description">
+                Discover thoughtfully selected products
+                designed to make everyday living special.
+            </p>
+
+            <div class="footer-brand-label">
+                ✦ YOUR EVERYDAY, REIMAGINED
+            </div>
+        </div>
+
+        <div class="footer-column">
+            <h3>EXPLORE</h3>
+            <a href="#">Home</a>
+            <a href="#categories">Categories</a>
+            <a href="#products">Our Collection</a>
+            <a href="#about">About Us</a>
+        </div>
+
+        <div class="footer-column">
+            <h3>YOUR SHOPPING</h3>
+            <a href="#products">Discover Products</a>
+            <a href="#cart">Shopping Bag</a>
+            <a href="#categories">Browse Categories</a>
+        </div>
+
+        <div class="footer-column footer-contact">
+            <h3>THE SHOPEASY PROMISE</h3>
+            <p>✦ Thoughtfully Curated</p>
+            <p>✦ Secure Shopping</p>
+            <p>✦ Easy Returns</p>
+            <p>✦ Reliable Delivery</p>
+        </div>
+
+    </div>
+
+    <div class="footer-divider"></div>
+
+    <div class="footer-middle">
+        <div>
+            <span class="footer-small-label">A LITTLE NOTE</span>
+            <p>Good finds. Great feelings. Everyday.</p>
+        </div>
+
+        <a href="#top" class="back-to-top">BACK TO TOP ↑</a>
+    </div>
+
+    <div class="footer-bottom">
+        <span>© 2026 ShopEasy. All rights reserved.</span>
+        <span>MADE WITH ✦ FOR EVERYDAY LIVING</span>
+    </div>
+
+</footer>
+<!-- AUTH MODAL -->
+<div class="auth-overlay" id="auth-modal">
+    <div class="auth-modal">
+        <button class="auth-close" id="auth-close">&times;</button>
+
+        <div class="auth-brand">✦ shopeasy.</div>
+
+        <p class="auth-eyebrow">WELCOME TO A BETTER EXPERIENCE</p>
+        <h2 id="auth-title">Welcome back.</h2>
+
+        <p id="auth-subtitle">
+            Sign in to continue your shopping journey.
+        </p>
+
+        <form id="auth-form">
+            <div id="name-field" hidden>
+                <label>Full Name</label>
+                <input type="text" id="auth-name"
+                    placeholder="Enter your full name">
+            </div>
+
+            <div>
+                <label>Email Address</label>
+                <input type="email" id="auth-email"
+                    placeholder="you@example.com" required>
+            </div>
+
+            <div>
+                <label>Password</label>
+                <input type="password" id="auth-password"
+                    placeholder="Enter your password"
+                    minlength="6" required>
+            </div>
+
+            <p id="auth-message"></p>
+
+            <button type="submit" id="auth-submit">
+                Sign In ↗
+            </button>
+        </form>
+
+        <p id="auth-switch">
+            New to ShopEasy?
+            <button type="button" id="auth-toggle">
+                Create an account
+            </button>
+        </p>
+    </div>
+</div>
+<!-- Order Details Modal -->
+<div id="order-details-modal" class="order-details-overlay" style="display:none;">
+
+    <div class="order-details-modal">
+
+        <button id="close-order-details" class="order-close-btn">
+            &times;
+        </button>
+
+        <p class="eyebrow">YOUR PURCHASE</p>
+        <h2>Order Details</h2>
+
+        <div id="order-details-content">
+            <p>Loading order details...</p>
+        </div>
+
+    </div>
+
+</div>
+    <!-- ADMIN DASHBOARD -->
+<section id="admin-dashboard" class="admin-dashboard" style="display:none;">
+
+    <div class="admin-header">
+        <div>
+            <p class="eyebrow">CONTROL CENTER</p>
+            <h2>Admin Dashboard</h2>
+            <p>Manage your store from one place.</p>
+        </div>
+        <span class="admin-status">Administrator</span>
+    </div>
+
+    <div class="admin-tabs">
+        <button class="admin-tab active" data-tab="products">Products</button>
+        <button class="admin-tab" data-tab="orders">Orders</button>
+        <button class="admin-tab" data-tab="users">Customers</button>
+    </div>
+
+    <!-- PRODUCTS TAB -->
+    <div id="admin-products-tab" class="admin-panel">
+
+        <div class="admin-panel-heading">
+            <h3>Product Management</h3>
+            <button id="add-product-btn" class="admin-primary-btn">
+                + Add Product
+            </button>
+        </div>
+
+        <form id="admin-product-form" style="display:none;">
+            <h3 id="product-form-title">Add New Product</h3>
+
+            <input type="hidden" id="admin-product-id">
+
+            <input type="text" id="admin-product-name"
+                placeholder="Product Name" required>
+
+            <textarea id="admin-product-description"
+                placeholder="Product Description" required></textarea>
+
+            <input type="number" id="admin-product-price"
+                placeholder="Price" min="1" step="0.01" required>
+
+            <input type="number" id="admin-product-stock"
+                placeholder="Stock Quantity" min="0" step="1" required>
+
+            <select id="admin-product-category" required>
+                <option value="">Select Category</option>
+                <option value="1">Electronics</option>
+                <option value="2">Fashion</option>
+                <option value="3">Home & Kitchen</option>
+                <option value="4">Books</option>
+            </select>
+
+            <input type="url" id="admin-product-image"
+                placeholder="Product Image URL (optional)">
+
+            <div class="admin-form-actions">
+                <button type="submit" class="admin-primary-btn">
+                    Save Product
+                </button>
+                <button type="button" id="cancel-product-btn">
+                    Cancel
+                </button>
+            </div>
+
+            <p id="admin-product-message"></p>
+        </form>
+
+        <div id="admin-products-list">
+            <p>Loading products...</p>
+        </div>
+    </div>
+
+    <!-- ORDERS TAB -->
+    <div id="admin-orders-tab" class="admin-panel" style="display:none;">
+        <h3>All Orders</h3>
+        <div id="admin-orders-list">
+            <p>Loading orders...</p>
+        </div>
+    </div>
+
+    <!-- USERS TAB -->
+    <div id="admin-users-tab" class="admin-panel" style="display:none;">
+        <h3>Registered Customers</h3>
+        <div id="admin-users-list">
+            <p>Loading customers...</p>
+        </div>
+    </div>
+
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>
