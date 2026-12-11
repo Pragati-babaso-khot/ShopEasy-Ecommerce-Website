@@ -257,7 +257,7 @@ app.post('/api/login', async (req, res) => {
                 email: user.email,
                 role: user.role
             },
-            process.env.JWT_SECRET || 'shopeasy_dev_secret',
+           process.env.JWT_SECRET,
             { expiresIn: '1h' }
         );
 

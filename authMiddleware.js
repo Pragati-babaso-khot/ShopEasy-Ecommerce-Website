@@ -21,8 +21,7 @@ function authenticateToken(req, res, next) {
     // Verify JWT token
     jwt.verify(
         token,
-        process.env.JWT_SECRET || 'shopeasy_dev_secret',
-        (error, user) => {
+process.env.JWT_SECRET,        (error, user) => {
 
             if (error) {
                 return res.status(403).json({
