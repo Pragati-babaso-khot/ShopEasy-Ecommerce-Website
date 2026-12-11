@@ -11,7 +11,52 @@ app.use((req, res, next) => {
     next();
 });
 const PORT = process.env.PORT || 3000;
+// Automatically add default categories and products
+const categories = [
+    'Electronics',
+    'Fashion',
+    'Home & Kitchen',
+    'Books'
+];
 
+const insertCategory = db.prepare(`
+    INSERT OR IGNORE INTO categories (name)
+    VALUES (?)
+`);
+
+categories.forEach(category => {
+    insertCategory.run(category);
+});
+
+const productCount = db.prepare(
+    'SELECT COUNT(*) AS total FROM products'
+).get();
+
+if (productCount.total === 0) {
+    const products = [
+        ['Electronics', 'Wireless Headphones', 'Comfortable wireless headphones', 1499, 20],
+        ['Electronics', 'Smart Watch', 'Smart watch with fitness features', 1999, 15],
+        ['Fashion', 'Casual T-Shirt', 'Comfortable cotton T-shirt', 499, 30],
+        ['Home & Kitchen', 'Water Bottle', 'Reusable stainless steel bottle', 299, 25],
+        ['Books', 'Programming Book', 'Learn programming basics', 599, 10]
+    ];
+
+    const insertProduct = db.prepare(`
+        INSERT INTO products
+        (category_id, name, description, price, stock)
+        VALUES (?, ?, ?, ?, ?)
+    `);
+
+    products.forEach(product => {
+        const category = db.prepare(
+            'SELECT id FROM categories WHERE name = ?'
+        ).get(product[0]);
+
+        insertProduct.run(category.id, ...product.slice(1));
+    });
+
+    console.log('Default products added successfully!');
+}
 // Middleware
 app.use(express.json());
 
