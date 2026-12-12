@@ -1,4 +1,4 @@
-
+require('dotenv').config();
 const express = require('express');
 const path = require('path');
 const db = require('./database');
@@ -11,6 +11,12 @@ app.use((req, res, next) => {
     next();
 });
 const PORT = process.env.PORT || 3000;
+// Promote the configured account to Admin
+if (process.env.ADMIN_EMAIL) {
+    db.prepare(
+        "UPDATE users SET role = 'admin' WHERE email = ?"
+    ).run(process.env.ADMIN_EMAIL);
+}
 // Automatically add default categories and products
 const categories = [
     'Electronics',
