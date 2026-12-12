@@ -17,6 +17,7 @@ if (process.env.ADMIN_EMAIL) {
         "UPDATE users SET role = 'admin' WHERE email = ?"
     ).run(process.env.ADMIN_EMAIL);
 }
+console.log('Admin account updated:', process.env.ADMIN_EMAIL);
 // Automatically add default categories and products
 const categories = [
     'Electronics',
