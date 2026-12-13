@@ -11,13 +11,6 @@ app.use((req, res, next) => {
     next();
 });
 const PORT = process.env.PORT || 3000;
-// Promote the configured account to Admin
-if (process.env.ADMIN_EMAIL) {
-    db.prepare(
-        "UPDATE users SET role = 'admin' WHERE email = ?"
-    ).run(process.env.ADMIN_EMAIL);
-}
-console.log('Admin account updated:', process.env.ADMIN_EMAIL);
 // Automatically add default categories and products
 const categories = [
     'Electronics',
@@ -69,7 +62,53 @@ app.use(express.json());
 
 // Frontend Files
 app.use(express.static(__dirname));
+// One-Time Admin Setup API
+app.post('/api/admin/setup', (req, res) => {
+    try {
+        const { email, setupKey } = req.body;
 
+        if (!process.env.ADMIN_SETUP_KEY || !process.env.ADMIN_EMAIL) {
+            return res.status(500).json({
+                success: false,
+                message: 'Admin setup is not configured'
+            });
+        }
+
+        if (
+            setupKey !== process.env.ADMIN_SETUP_KEY ||
+            email?.trim().toLowerCase() !==
+            process.env.ADMIN_EMAIL.trim().toLowerCase()
+        ) {
+            return res.status(403).json({
+                success: false,
+                message: 'Invalid setup details'
+            });
+        }
+
+        const result = db.prepare(
+            "UPDATE users SET role = 'admin' WHERE email = ? AND role = 'customer'"
+        ).run(process.env.ADMIN_EMAIL);
+
+        if (result.changes === 0) {
+            return res.status(409).json({
+                success: false,
+                message: 'Account not found or already Admin'
+            });
+        }
+
+        res.json({
+            success: true,
+            message: 'Admin account setup successful'
+        });
+
+    } catch (error) {
+        console.error('Admin setup error:', error);
+        res.status(500).json({
+            success: false,
+            message: 'Admin setup failed'
+        });
+    }
+});
 // Health Check API
 app.get('/api/health', (req, res) => {
     res.json({
