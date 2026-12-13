@@ -281,7 +281,8 @@ app.post('/api/login', async (req, res) => {
         const user = db.prepare(
             'SELECT * FROM users WHERE email = ?'
         ).get(email);
-
+console.log('User found:', !!user);
+console.log('User role:', user?.role);
         if (!user) {
             return res.status(401).json({
                 success: false,
