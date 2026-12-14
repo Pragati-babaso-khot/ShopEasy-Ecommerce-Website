@@ -62,7 +62,63 @@ app.use(express.json());
 
 // Frontend Files
 app.use(express.static(__dirname));
+// Secure One-Time Admin Setup API
+app.post('/api/admin/setup', (req, res) => {
+    try {
+        const setupKey = req.headers['x-admin-setup-key'];
 
+        if (!process.env.ADMIN_SETUP_KEY ||
+            setupKey !== process.env.ADMIN_SETUP_KEY) {
+            return res.status(403).json({
+                success: false,
+                message: 'Invalid setup authorization'
+            });
+        }
+
+        const email = process.env.ADMIN_EMAIL;
+
+        if (!email) {
+            return res.status(500).json({
+                success: false,
+                message: 'Admin email is not configured'
+            });
+        }
+
+        const user = db.prepare(
+            'SELECT id, role FROM users WHERE email = ?'
+        ).get(email);
+
+        if (!user) {
+            return res.status(404).json({
+                success: false,
+                message: 'Admin account not found. Register first.'
+            });
+        }
+
+        if (user.role === 'admin') {
+            return res.json({
+                success: true,
+                message: 'Account is already admin'
+            });
+        }
+
+        db.prepare(
+            "UPDATE users SET role = 'admin' WHERE id = ?"
+        ).run(user.id);
+
+        res.json({
+            success: true,
+            message: 'Admin setup successful'
+        });
+
+    } catch (error) {
+        console.error('Admin setup error:', error);
+        res.status(500).json({
+            success: false,
+            message: 'Admin setup failed'
+        });
+    }
+});
 // Health Check API
 app.get('/api/health', (req, res) => {
     res.json({
