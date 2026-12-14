@@ -85,7 +85,7 @@ app.post('/api/admin/setup', (req, res) => {
         }
 
         const user = db.prepare(
-            'SELECT id, role FROM users WHERE email = ?'
+            'SELECT id, role FROM users WHERE LOWER(TRIM(email)) = LOWER(TRIM(?))'
         ).get(email);
 
         if (!user) {
