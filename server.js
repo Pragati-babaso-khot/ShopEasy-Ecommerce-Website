@@ -73,7 +73,16 @@ app.post('/api/admin/setup', (req, res) => {
                 message: 'Admin setup is not configured'
             });
         }
+console.log(
+    'Setup key matches:',
+    setupKey === process.env.ADMIN_SETUP_KEY
+);
 
+console.log(
+    'Admin email matches:',
+    email?.trim().toLowerCase() ===
+    process.env.ADMIN_EMAIL.trim().toLowerCase()
+);
         if (
             setupKey !== process.env.ADMIN_SETUP_KEY ||
             email?.trim().toLowerCase() !==
