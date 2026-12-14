@@ -62,62 +62,7 @@ app.use(express.json());
 
 // Frontend Files
 app.use(express.static(__dirname));
-// One-Time Admin Setup API
-app.post('/api/admin/setup', (req, res) => {
-    try {
-        const { email, setupKey } = req.body;
 
-        if (!process.env.ADMIN_SETUP_KEY || !process.env.ADMIN_EMAIL) {
-            return res.status(500).json({
-                success: false,
-                message: 'Admin setup is not configured'
-            });
-        }
-console.log(
-    'Setup key matches:',
-    setupKey === process.env.ADMIN_SETUP_KEY
-);
-
-console.log(
-    'Admin email matches:',
-    email?.trim().toLowerCase() ===
-    process.env.ADMIN_EMAIL.trim().toLowerCase()
-);
-        if (
-            setupKey !== process.env.ADMIN_SETUP_KEY ||
-            email?.trim().toLowerCase() !==
-            process.env.ADMIN_EMAIL.trim().toLowerCase()
-        ) {
-            return res.status(403).json({
-                success: false,
-                message: 'Invalid setup details'
-            });
-        }
-
-        const result = db.prepare(
-            "UPDATE users SET role = 'admin' WHERE email = ? AND role = 'customer'"
-        ).run(process.env.ADMIN_EMAIL);
-
-        if (result.changes === 0) {
-            return res.status(409).json({
-                success: false,
-                message: 'Account not found or already Admin'
-            });
-        }
-
-        res.json({
-            success: true,
-            message: 'Admin account setup successful'
-        });
-
-    } catch (error) {
-        console.error('Admin setup error:', error);
-        res.status(500).json({
-            success: false,
-            message: 'Admin setup failed'
-        });
-    }
-});
 // Health Check API
 app.get('/api/health', (req, res) => {
     res.json({
@@ -329,8 +274,7 @@ app.post('/api/login', async (req, res) => {
         const user = db.prepare(
             'SELECT * FROM users WHERE email = ?'
         ).get(email);
-console.log('User found:', !!user);
-console.log('User role:', user?.role);
+
         if (!user) {
             return res.status(401).json({
                 success: false,
